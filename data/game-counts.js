@@ -5,7 +5,7 @@ const GAME_COUNTS = {
   "country-shape.html": { count: 164, unit: "ประเทศ" },
   "convenience-store.html": { count: 145, unit: "สถานการณ์" },
   "picture-reveal.html": { count: 120, unit: "รูป" },
-  "truth-or-dare.html": { count: 100, unit: "โจทย์" },
+  "truth-or-dare.html": { count: 120, unit: "โจทย์" },
   "witness-sketch.html": { count: 16, unit: "รูป" },
   "category.html": { count: 358, unit: "หมวด" },
   "charades.html": { count: 859, unit: "คำ" },
