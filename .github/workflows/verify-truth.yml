@@ -1,0 +1,176 @@
+name: ตรวจคำถามและคำท้า
+on:
+  push:
+    branches: ["codex/verify-truth-59fa5a4c"]
+permissions:
+  contents: write
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - shell: bash
+        run: |
+          node scripts/check-content.js > "$RUNNER_TEMP/baseline"
+          cat > "$RUNNER_TEMP/cards.json" <<'CARDS'
+          [{"prompt":"ครั้งล่าสุดที่บอกว่า “ใกล้ถึงแล้ว” จริง ๆ อยู่ตรงไหน?","cat":"truth_light"},{"prompt":"เคยโบกมือทักผิดคนแล้วแก้เก้อยังไง?","cat":"truth_light"},{"prompt":"มีเพลงไหนที่ร้องมั่นใจมาตลอดแล้วเพิ่งรู้ว่าเนื้อผิด?","cat":"truth_light"},{"prompt":"เคยแกล้งหลับเพื่อหนีอะไร?","cat":"truth_light"},{"prompt":"ถ้าวงนี้ไปเที่ยวกัน ใครน่าจะกลายเป็นหัวหน้าทัวร์โดยไม่ได้สมัคร?","cat":"truth_light"},{"prompt":"ของอะไรที่ซื้อเพราะคิดว่าชีวิตจะเปลี่ยน แล้วใช้ไปกี่ครั้ง?","cat":"truth_light"},{"prompt":"เคยพิมพ์ผิดคำเดียวแล้วความหมายพังทั้งประโยคว่าอะไร?","cat":"truth_light"},{"prompt":"เรื่องอะไรที่ชอบทำเป็นรู้ ทั้งที่ในหัวมีแต่เครื่องหมายคำถาม?","cat":"truth_light"},{"prompt":"ตอนอยู่บ้านคนเดียว ชอบทำอะไรที่ถ้ามีคนเห็นจะหยุดทันที?","cat":"truth_light"},{"prompt":"เคยฝืนกลั้นขำในจังหวะที่ห้ามขำที่สุดตอนไหน?","cat":"truth_light"},{"prompt":"ถ้าต้องแชร์ห้องกับคนในวง ใครจะทนนิสัยเราได้ทั้งทริป?","cat":"truth_light"},{"prompt":"แฟชั่นยุคไหนของตัวเองที่อยากกลับไปห้ามที่สุด?","cat":"truth_light"},{"prompt":"เคยเผลอหลับที่ไหนแล้วตื่นมาเจอภาพอะไรที่งงที่สุด?","cat":"truth_light"},{"prompt":"มีเมนูผสมแปลก ๆ อะไรที่อยากให้เพื่อนลองก่อนตัดสิน?","cat":"truth_light"},{"prompt":"ถ้าให้เพื่อนตั้งฉายาจากนิสัยวันนี้ คิดว่าจะโดนเรียกว่าอะไร?","cat":"truth_light"},{"prompt":"ตอนเด็กเคยโกหกเรื่องอะไรแล้วโดนจับได้ยังไง?","cat":"truth_light"},{"prompt":"ความสามารถอะไรของเราที่ฝึกมานานแต่แทบไม่มีประโยชน์?","cat":"truth_light"},{"prompt":"เคยทำเท่ต่อหน้าคนเยอะ ๆ แล้วพลาดท่าไหน?","cat":"truth_light"},{"prompt":"ของชิ้นไหนที่เคยหายจนหัวร้อน แล้วไปเจออยู่ตรงไหน?","cat":"truth_light"},{"prompt":"ถ้าไปแข่งเกมโชว์กับคนในวง จะเลือกใครมาช่วยโกยเงินรางวัล?","cat":"truth_light"},{"prompt":"เคยแอบกินอะไรแล้วจัดฉากให้ดูเหมือนยังไม่มีใครแตะ?","cat":"truth_light"},{"prompt":"มีคำติดปากคำไหนที่ติดมาจากเพื่อนในวง?","cat":"truth_light"},{"prompt":"ข้ออ้างที่เนียนน้อยที่สุดที่เคยใช้เบี้ยวนัดคืออะไร?","cat":"truth_light"},{"prompt":"ถ้าได้เป็นดาราหนึ่งวัน อยากเป็นใครแล้วจะทำอะไรก่อน?","cat":"truth_light"},{"prompt":"ครั้งไหนที่เดินเข้าผิดที่แล้วต้องทำเนียนเดินออกมา?","cat":"truth_light"},{"prompt":"เคยเผลอเรียกใครว่าแม่หรือพ่อผิดคนบ้าง ตอนนั้นเขาว่าไง?","cat":"truth_light"},{"prompt":"เรื่องเล็กแค่ไหนที่ทำให้เรารู้ตัวว่าเริ่มแก่แล้ว?","cat":"truth_light"},{"prompt":"เคยหัวเราะตามเพื่อนทั้งที่ไม่เข้าใจมุกไหน?","cat":"truth_light"},{"prompt":"ถ้าเปิดร้านกับคนในวง จะจับคู่กับใครแล้วขายอะไร?","cat":"truth_light"},{"prompt":"ก่อนมาวันนี้ ลังเลเรื่องชุดหรือเรื่องกินนานกว่ากัน?","cat":"truth_light"},{"prompt":"เคยอ้อมไปไกลแค่ไหนเพื่อให้ดูเหมือนบังเอิญเจอคนที่ชอบ?","cat":"truth_heavy"},{"prompt":"ถ้าคนที่เคยคุยด้วยมานั่งในวง เขาจะเตือนคนใหม่เรื่องอะไรในตัวเรา?","cat":"truth_heavy"},{"prompt":"เคยลงสตอรี่หวังให้คนเดียวเห็นไหม แล้วเขาดูหรือเปล่า?","cat":"truth_heavy"},{"prompt":"ใครในวงที่ตอนแรกคิดว่าจะไม่สนิทกันแน่ ๆ แล้วอะไรทำให้เปลี่ยนใจ?","cat":"truth_heavy"},{"prompt":"เคยหึงทั้งที่ไม่มีสิทธิ์ไหม ตอนนั้นหลุดอาการยังไง?","cat":"truth_heavy"},{"prompt":"ถ้าคนเก่าทักมาว่า “คิดถึง” คืนนี้ อยากตอบจริง ๆ ว่าอะไร?","cat":"truth_heavy"},{"prompt":"เรื่องอะไรที่ชอบบอกเพื่อนให้เลิกทำ แต่ตัวเองยังทำอยู่?","cat":"truth_heavy"},{"prompt":"เคยปิ๊งเพื่อนในกลุ่มไหม อะไรเกือบทำให้ความลับแตก?","cat":"truth_heavy"},{"prompt":"เคยแกล้งไม่ว่างเพื่อให้ดูเล่นตัวนานแค่ไหน แล้วได้ผลไหม?","cat":"truth_heavy"},{"prompt":"เสน่ห์ข้อไหนที่ทำให้เรายอมมองข้ามสัญญาณเตือน?","cat":"truth_heavy"},{"prompt":"ครั้งล่าสุดที่แอบอิจฉาเพื่อน เราอยากมีอะไรแบบเขา?","cat":"truth_heavy"},{"prompt":"เคยทำอะไรเปิ่นที่สุดตอนพยายามเรียกร้องความสนใจจากคนที่ชอบ?","cat":"truth_heavy"},{"prompt":"ถ้าให้เพื่อนในวงหนึ่งคนเลือกคู่เดตให้ จะไว้ใจใครและห้ามเลือกคนแบบไหน?","cat":"truth_heavy"},{"prompt":"เคยบอกว่า “มูฟออนแล้ว” แต่ยังแอบทำอะไรอยู่?","cat":"truth_heavy"},{"prompt":"เรื่องอะไรที่เคยยอมแพ้ในใจ แต่เถียงต่อเพราะเสียหน้าไม่ได้?","cat":"truth_heavy"},{"prompt":"เคยไปเดตแล้วอยากกลับบ้านตั้งแต่นาทีไหน เพราะอะไร?","cat":"truth_heavy"},{"prompt":"ถ้าให้สารภาพหนึ่งเรื่อง เราเคยทำอะไรเพื่อให้ใครหึง?","cat":"truth_heavy"},{"prompt":"มุกจีบที่เคยใช้แล้วอยากย้อนเวลากลับไปกลืนคำพูดคือมุกไหน?","cat":"truth_heavy"},{"prompt":"เคยรู้ว่าใครชอบเราแล้วทำเป็นไม่รู้เพราะอะไร?","cat":"truth_heavy"},{"prompt":"ถ้าให้วงเดาสเปกเรา คิดว่าทุกคนจะเดาผิดตรงไหน?","cat":"truth_heavy"},{"prompt":"ครั้งไหนที่คิดว่าเขาชอบเราชัวร์ แล้วความจริงเป็นยังไง?","cat":"truth_heavy"},{"prompt":"เคยเสียเงินกับการเอาใจใครจนกลับมาเสียดายเรื่องอะไร?","cat":"truth_heavy"},{"prompt":"มีเรื่องไหนที่อยากให้เพื่อนชวน ถึงปากจะบอกว่าไปกันเลย?","cat":"truth_heavy"},{"prompt":"เคยติวบทสนทนากับใครในหัวทั้งคืน พอเจอจริงพูดได้กี่คำ?","cat":"truth_heavy"},{"prompt":"อะไรทำให้หมดใจทันที ทั้งที่รู้ว่าอีกฝ่ายไม่ได้ทำอะไรผิด?","cat":"truth_heavy"},{"prompt":"เคยรู้สึกดีกับคนสองคนพร้อมกันไหม ตอนนั้นตัดสินใจยังไง?","cat":"truth_heavy"},{"prompt":"ตอนโดนปฏิเสธ เคยทำเป็นชิลทั้งที่กลับบ้านไปทำอะไร?","cat":"truth_heavy"},{"prompt":"ถ้าคนที่ชอบนั่งอยู่ตรงนี้ เราจะเปลี่ยนพฤติกรรมอะไรเป็นอย่างแรก?","cat":"truth_heavy"},{"prompt":"เคยยอมเป็นคนคุยแบบไม่มีสถานะเพราะหวังอะไรอยู่?","cat":"truth_heavy"},{"prompt":"เรื่องไหนที่กล้าเล่าให้ทั้งวงฟังคืนนี้ แต่ไม่กล้าเล่าตอนเพิ่งรู้จักกัน?","cat":"truth_heavy"},{"prompt":"ทำเสียงแจ้งเตือนสามแอปติดกัน ให้เพื่อนลองทาย","cat":"dare_light"},{"prompt":"ยิ้มถ่ายรูปสามแบบ รูปบัตร รูปโปรไฟล์ รูปเจอแฟนเก่า","cat":"dare_light"},{"prompt":"ทำท่ากินของเผ็ดสุดชีวิต แต่ปากต้องบอกว่า “เด็กกินได้”","cat":"dare_light"},{"prompt":"ฮัมเพลงฮิตด้วยเสียงเป็ด ให้เพื่อนทายชื่อเพลงใน 10 วิ","cat":"dare_light"},{"prompt":"พูด “วันนี้ฉันพร้อมมาก” แบบคนเพิ่งตื่นแล้วพบว่าสายไปสองชั่วโมง","cat":"dare_light"},{"prompt":"เต้นด้วยคิ้วตามจังหวะที่เพื่อนคนไหนก็ได้ช่วยตบมือให้ 5 วิ","cat":"dare_light"},{"prompt":"ทำหน้าตามอีโมจิสามตัวนี้ติดกัน 🥹 😏 🫠","cat":"dare_light"},{"prompt":"สั่งข้าวมันไก่ด้วยน้ำเสียงเหมือนกำลังบอกรหัสลับ","cat":"dare_light"},{"prompt":"ใบ้กีฬาหนึ่งชนิดแบบสโลว์โมชัน ให้เพื่อนทาย","cat":"dare_light"},{"prompt":"ทำท่าแมวอ้อนขอข้าว แล้วเมินทันทีที่ได้กิน","cat":"dare_light"},{"prompt":"พูด “รถรางเรือรบ” เร็ว ๆ สามรอบ ห้ามซ้อม","cat":"dare_light"},{"prompt":"ตั้งชื่อท่าเต้นจากเมนูโปรด แล้วโชว์หนึ่งรอบ","cat":"dare_light"},{"prompt":"ลองหัวเราะแบบตัวร้ายที่เพิ่งได้ส่วนลดห้าบาท","cat":"dare_light"},{"prompt":"ทำท่าเปิดกล่องพัสดุที่สั่งตอนง่วง แล้วเจอของที่จำไม่ได้","cat":"dare_light"},{"prompt":"ใช้เสียงปากทำเสียงรถสตาร์ตไม่ติดจนสตาร์ตติด","cat":"dare_light"},{"prompt":"ทำหน้าเหมือนเพิ่งเห็นราคาอาหารหลังบอกว่า “มื้อนี้เราเลี้ยง”","cat":"dare_light"},{"prompt":"ชูมือเป็นหุ่นสองตัว ให้มันทะเลาะกันเรื่องแย่งที่จอดรถหนึ่งประโยคต่อข้าง","cat":"dare_light"},{"prompt":"พูดชื่อเล่นตัวเองแบบพิธีกรประกาศแชมป์โลก","cat":"dare_light"},{"prompt":"ทำท่าถ่ายเซลฟี่ในรถที่เจอลูกระนาดสามลูกติด","cat":"dare_light"},{"prompt":"ลองพูดคำว่า “จ้า” ให้ได้ยินทั้งความรัก ความงอน และความหิว","cat":"dare_light"},{"prompt":"ทำท่าเดินแบบด้วยสองนิ้วบนฝ่ามือ จบด้วยท่าโพส","cat":"dare_light"},{"prompt":"ทำเสียงสัตว์สองชนิดปนกัน ให้เพื่อนทายว่ามีตัวอะไรบ้าง","cat":"dare_light"},{"prompt":"ยักไหล่แทนคำตอบทุกคำถาม 10 วิ ใครอยากถามให้ยิงมาเลย","cat":"dare_light"},{"prompt":"ทำท่าสระผมในโฆษณา แล้วพบว่าน้ำหยุดไหล","cat":"dare_light"},{"prompt":"พูดชมตัวเองสามข้อรวดแบบห้ามยิ้ม","cat":"dare_light"},{"prompt":"ทำท่าเป็นปูที่กำลังพยายามแกะถุงน้ำจิ้ม","cat":"dare_light"},{"prompt":"เลือกของในห้องหนึ่งชิ้น ใบ้ด้วยปากแบบไม่มีเสียงให้วงอ่านปาก","cat":"dare_light"},{"prompt":"พูดชื่ออาหารจานโปรดแบบเสียงระบบนำทางพาเลี้ยวผิด","cat":"dare_light"},{"prompt":"ทำท่าแอบหนียุงหนึ่งตัวโดยห้ามขยับตัวตั้งแต่คอลงไป","cat":"dare_light"},{"prompt":"ส่งจูบให้กล้องสมมติ แล้วทำท่ารับจูบที่เด้งกลับมา","cat":"dare_light"},{"prompt":"ให้เพื่อนเสนอของหนึ่งชิ้น แล้วจีบของชิ้นนั้นจนได้ขอเป็นแฟนในสามประโยค","cat":"dare_heavy"},{"prompt":"เต้น 15 วิแบบคนละเพลงกับจังหวะที่อาสาสมัครเคาะให้","cat":"dare_heavy"},{"prompt":"เลียนแบบคนดังโดยไม่บอกชื่อ ให้เพื่อนทายใน 15 วิ","cat":"dare_heavy"},{"prompt":"เล่นสองบทสลับกัน คนหนึ่งขอคืนดี อีกคนพยายามขายประกัน","cat":"dare_heavy"},{"prompt":"แต่งเพลงอกหักสดสองท่อน ต้องมีคำว่า “หมูกระทะ” กับ “หารเท่า”","cat":"dare_heavy"},{"prompt":"เดินแบบอยู่กับที่สามลุค เจ้าสาว เจ้าบ่าว และคนที่ยังลืมเจ้าบ่าวไม่ได้","cat":"dare_heavy"},{"prompt":"ให้อาสาสมัครเลือกคำหนึ่งคำ ใช้คำนั้นตอบสัมภาษณ์ให้ได้สามอารมณ์","cat":"dare_heavy"},{"prompt":"แสดงฉากร้องไห้รับรางวัลคนอ่านแล้วไม่ตอบยอดเยี่ยม กล่าวขอบคุณด้วย","cat":"dare_heavy"},{"prompt":"แร็ปแนะนำตัวสี่บรรทัด ปิดท้ายด้วยเหตุผลที่ควรได้เป็นหัวหน้าแก๊ง","cat":"dare_heavy"},{"prompt":"ทำให้วงขำใน 15 วิ โดยห้ามพูด ห้ามแตะใคร และห้ามขำเอง","cat":"dare_heavy"},{"prompt":"สวมบทหมอดู ทำนายชีวิตรักตัวเองจากลายมือแบบแม่นจนต้องร้องโอ้โห","cat":"dare_heavy"},{"prompt":"ให้อาสาสมัครพากย์เสียง ส่วนเราเล่นเป็นตัวเอกละครหลังข่าวตามเสียงนั้น 15 วิ","cat":"dare_heavy"},{"prompt":"แสดงวิธีอ่อยสามระดับ ตั้งแต่เนียนจนถึงทั้งร้านรู้","cat":"dare_heavy"},{"prompt":"ร้องโอเปร่าสั่งส้มตำให้ครบทั้งระดับความเผ็ดและของที่ไม่ใส่","cat":"dare_heavy"},{"prompt":"แถลงข่าวด่วนว่าทำไมถึงถูกจับได้ว่ากดไลก์รูปเมื่อห้าปีก่อน แล้วรับหนึ่งคำถาม","cat":"dare_heavy"},{"prompt":"เต้นท่าประจำตัว 3 ท่า พอเพื่อนตะโกน “ย้อน” ให้เต้นย้อนกลับ","cat":"dare_heavy"},{"prompt":"พูดบอกเลิกหมอนข้างที่คบกันมาสิบปี แล้วเล่นเป็นหมอนข้างตอบกลับ","cat":"dare_heavy"},{"prompt":"เล่านิทานรักใน 15 วิ แทรกชื่อของกินสองอย่างที่เพื่อนเสนอให้ครบ","cat":"dare_heavy"},{"prompt":"ทำเสียงเอฟเฟกต์สดให้ฉากสายลับแอบเปิดตู้เย็นแล้วเจอแม่ยืนอยู่","cat":"dare_heavy"},{"prompt":"โชว์ท่าโพสลงปกนิตยสารตามชื่อเล่มที่วงช่วยกันคิดสามชื่อ","cat":"dare_heavy"},{"prompt":"เป็นโค้ชสอนจีบ สาธิตประโยคเปิดที่แย่ที่สุดแล้วกู้สถานการณ์ให้ได้","cat":"dare_heavy"},{"prompt":"เลียนแบบท่าประจำของตัวเองแบบเกินจริง แล้วให้วงให้คะแนนความเหมือน","cat":"dare_heavy"},{"prompt":"เล่นฉากบังเอิญเจอแฟนเก่าในลิฟต์ สลับเป็นหนังผีทันทีที่เพื่อนพูดว่า “ติ๊ง”","cat":"dare_heavy"},{"prompt":"ร้องเพลงวันเกิดด้วยทำนองที่แต่งเอง สลับจากลูกทุ่งเป็นร็อกกลางเพลง","cat":"dare_heavy"},{"prompt":"พากย์การแข่งขันแย่งกุ้งตัวสุดท้ายให้ลุ้นเหมือนนัดชิงบอลโลก","cat":"dare_heavy"},{"prompt":"รับบทผู้เข้าประกวด ตอบว่า “ทำไมคนไทยชอบบอกว่าแล้วแต่” ให้เหมือนได้มงแน่","cat":"dare_heavy"},{"prompt":"ให้อาสาสมัครทำท่าอะไรก็ได้ด้วยมือ เราต้องทำตามเหมือนกระจกพร้อมเล่าเรื่องผี 15 วิ","cat":"dare_heavy"},{"prompt":"ขึ้นเวทีเดี่ยวไมค์ เล่าความเปิ่นของตัวเองหนึ่งเรื่อง จบแล้วทำเสียงคนดูด้วย","cat":"dare_heavy"},{"prompt":"ขอแต่งงานกับเก้าอี้สมมติ แล้วด้นสดต่อเมื่อเก้าอี้บอกว่ามีโต๊ะอยู่แล้ว","cat":"dare_heavy"},{"prompt":"ขายทัวร์ไปบ้านตัวเองใน 15 วิ ทำให้การล้างจานฟังดูเป็นไฮไลต์ของทริป","cat":"dare_heavy"}]
+          CARDS
+          mv data/truth-or-dare.js "$RUNNER_TEMP/original.js"
+          node scripts/add-entries.js truthordare "$RUNNER_TEMP/cards.json" --init --dry
+          node scripts/add-entries.js truthordare "$RUNNER_TEMP/cards.json" --init
+          cat > scripts/test-truth-or-dare.js <<'TEST'
+          #!/usr/bin/env node
+          // ตรวจเกมใหม่ด้วยเบราว์เซอร์จริง ใช้ไฟล์ตรง ๆ ได้ ไม่ต้องมีเซิร์ฟเวอร์หรือเพิ่ม dependency ของเว็บ
+          // ใช้ PLAYWRIGHT_MODULE หากเครื่องติดตั้งเครื่องมือทดสอบไว้ที่อื่น และ BASE หากต้องการตรวจเว็บจริง
+          const fs = require("fs");
+          const path = require("path");
+          const { pathToFileURL } = require("url");
+          const ROOT = path.join(__dirname, "..");
+          
+          async function run(chromium, options = {}) {
+            const base = (options.base || pathToFileURL(ROOT + path.sep).href).replace(/\/$/, "");
+            const browser = await chromium.launch({ headless: true });
+            const results = [];
+            const check = (name, ok, detail) => results.push({ name, ok: !!ok, detail });
+            try {
+              const context = await browser.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: "block" });
+              const page = await context.newPage();
+              const errors = [];
+              page.on("pageerror", (e) => errors.push(e.message));
+              await page.goto(base + "/truth-or-dare.html", { waitUntil: "domcontentloaded" });
+              check("เริ่มเกมยังไม่เปิดโจทย์และปุ่มจบตาปิดอยู่", await page.locator("#tdNext").isDisabled());
+          
+              const total = await page.evaluate(() => TRUTH_OR_DARE_LIST.length);
+              const bags = await page.evaluate(() => {
+                const checks = [];
+                for (const level of ["light", "heavy"]) {
+                  document.querySelector('[data-intensity="' + level + '"]').click();
+                  for (const kind of ["truth", "dare", "random"]) {
+                    const count = TRUTH_OR_DARE_LIST.filter((x) => x.cat.endsWith("_" + level)
+                      && (kind === "random" || x.cat.startsWith(kind + "_"))).length;
+                    const seen = new Set();
+                    let valid = count > 1;
+                    let last = "";
+                    for (let i = 0; i < count; i++) {
+                      document.querySelector('button[data-kind="' + kind + '"]').click();
+                      last = document.getElementById("tdPrompt").textContent;
+                      const item = TRUTH_OR_DARE_LIST.find((x) => x.prompt === last);
+                      valid = valid && !!item && item.cat.endsWith("_" + level)
+                        && (kind === "random" || item.cat.startsWith(kind + "_"));
+                      seen.add(last);
+                    }
+                    document.getElementById("tdSkip").click();
+                    checks.push({ level, kind, valid, unique: seen.size === count,
+                      changed: document.getElementById("tdPrompt").textContent !== last });
+                  }
+                }
+                return checks;
+              });
+              bags.forEach((x) => {
+                check("กรองตรงหมวด " + x.level + " / " + x.kind, x.valid);
+                check("ครบคลังก่อนซ้ำ " + x.level + " / " + x.kind, x.unique);
+                check("ข้ามแล้วไม่ซ้ำข้อก่อน " + x.level + " / " + x.kind, x.changed);
+              });
+          
+              await page.locator("#tdNext").click();
+              check("จบตาแล้วเริ่มตาที่สอง", (await page.locator("#tdTurn").textContent()) === "ตาที่ 2");
+              check("จบตาแล้วซ่อนโจทย์และปิดปุ่มข้าม", await page.locator("#tdSkip").isDisabled());
+              check("ส่งโฟกัสกลับปุ่มเลือก Truth", await page.locator('button[data-kind="truth"]').evaluate((el) => el === document.activeElement));
+              await page.keyboard.press("Enter");
+              check("ใช้คีย์บอร์ดเปิดโจทย์ได้", !(await page.locator("#tdNext").isDisabled()));
+              await page.locator('[data-intensity="light"]').click();
+              check("เปลี่ยนระดับแล้วซ่อนโจทย์เก่า", await page.locator("#tdNext").isDisabled());
+              check("ระดับที่เลือกแจ้งสถานะการเข้าถึงได้", await page.locator('[data-intensity="light"]').getAttribute("aria-pressed") === "true");
+              await page.locator('button[data-kind="truth"]').click();
+              const beforeReload = await page.locator("#tdPrompt").textContent();
+              await page.reload({ waitUntil: "domcontentloaded" });
+              await page.locator('button[data-kind="truth"]').click();
+              check("จำข้อก่อนหน้าข้ามการโหลดใหม่", await page.locator("#tdPrompt").textContent() !== beforeReload);
+              check("จอมือถือไม่ล้นแนวนอน", await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+              await page.setViewportSize({ width: 1280, height: 900 });
+              check("จอคอมพิวเตอร์ไม่ล้นแนวนอน", await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+              if (options.shots) await page.screenshot({ path: path.join(options.shots, "truth-desktop.png"), fullPage: true });
+              check("เล่นแล้วไม่มีข้อผิดพลาดสคริปต์", errors.length === 0, errors);
+          
+              await page.goto(base + "/flashquiz.html", { waitUntil: "domcontentloaded" });
+              const filters = await page.evaluate(() => {
+                const bad = [];
+                document.querySelectorAll("#filterTags .tag").forEach((el) => {
+                  el.click();
+                  const key = el.dataset.tag || el.dataset.pack;
+                  const text = document.querySelector("#cardHolder .statement").textContent;
+                  const item = FLASHQUIZ_LIST.find((x) => x.question === text);
+                  if (!item || (key === "fresh" && !item.tag.startsWith("fresh_"))
+                    || (key === "legacy" && item.tag.startsWith("fresh_"))
+                    || (!["all", "fresh", "legacy"].includes(key) && item.tag !== key)) bad.push(key);
+                });
+                return { bad, fresh: FLASHQUIZ_LIST.filter((x) => x.tag.startsWith("fresh_")).length,
+                  total: FLASHQUIZ_LIST.length, filters: document.querySelectorAll("#filterTags .tag").length };
+              });
+              check("ตัวกรอง Flash Quiz ทุกปุ่มตรงกับคลัง", filters.bad.length === 0, filters);
+              check("Flash Quiz ครบเป้าและแยกชุดใหม่", filters.total === 2500 && filters.fresh === 870);
+              await page.locator('.mode-btn[data-mode="battle"]').click();
+              await page.locator('#filterTags [data-tag="fresh_digital"]').click();
+              await page.locator("#startBattleBtn").click();
+              const battleOK = await page.evaluate(() => {
+                const text = document.getElementById("battleQuestionText").textContent;
+                return FLASHQUIZ_LIST.some((x) => x.question === text && x.tag === "fresh_digital");
+              });
+              check("โหมดดวลใช้หมวดใหม่ที่เลือก", battleOK);
+              await page.locator('#filterTags [data-tag="fresh_sport"]').click();
+              check("เปลี่ยนหมวดแล้วยุติรอบดวลเดิม", await page.locator("#battleIntroPanel").isVisible()
+                && !(await page.locator("#battlePlayPanel").isVisible()));
+              await page.goto(base + "/index.html", { waitUntil: "domcontentloaded" });
+              check("หน้าแรกมีเกมใหม่และป้ายจำนวนจริง", Number((await page.locator('.card[href="truth-or-dare.html"] .card-count').textContent()).replace(/\D/g, "")) === total);
+          
+              const sw = fs.readFileSync(path.join(ROOT, "sw.js"), "utf8");
+              const urls = sw.match(/const PRECACHE_URLS = \[([\s\S]*?)\];/)[1];
+              const paths = [...urls.matchAll(/"([^"]+)"/g)].map((m) => m[1]);
+              const missing = paths.filter((url) => !fs.existsSync(path.join(ROOT, url.split("?")[0])));
+              check("ไฟล์ที่เตรียมเก็บออฟไลน์มีครบ", missing.length === 0, missing);
+              check("เตรียมหน้า สไตล์ ตรรกะ และคลังเกมใหม่สำหรับออฟไลน์", ["truth-or-dare.html", "css/truth-or-dare.css", "js/truth-or-dare.js", "data/truth-or-dare.js"].every((p) => paths.includes(p)));
+              await context.close();
+            } finally {
+              await browser.close();
+            }
+            return results;
+          }
+          
+          module.exports = run;
+          if (require.main === module) {
+            let chromium;
+            try { chromium = require(process.env.PLAYWRIGHT_MODULE || "playwright").chromium; }
+            catch (e) { console.error("ต้องมีเครื่องมือทดสอบ Playwright ในเครื่อง"); process.exitCode = 2; }
+            if (chromium) run(chromium, { base: process.env.BASE, shots: process.env.SHOTS }).then((results) => {
+              results.forEach((r) => console.log((r.ok ? "ผ่าน " : "ไม่ผ่าน ") + r.name));
+              console.log(results.filter((r) => r.ok).length + "/" + results.length + " ผ่าน");
+              process.exitCode = results.some((r) => !r.ok) ? 1 : 0;
+            }).catch((e) => { console.error(e); process.exitCode = 1; });
+          }
+          TEST
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path("docs/CONTENT-GUIDE.md")
+          a,b=p.read_text().split("### `truthordare`")
+          c,d=b.split("### ",1)
+          c=c.replace("| 100 |","| 120 |").replace("` 25","` 30").replace("ตอนเด็กเคยเชื่อเรื่องอะไรที่โตมาแล้วขำตัวเอง?","ครั้งล่าสุดที่บอกว่า “ใกล้ถึงแล้ว” จริง ๆ อยู่ตรงไหน?")
+          c+="แนวเรื่องหน้าแตก แอบชอบ เลียนแบบ และเต้นสดอ้างอิงจาก [Teen Vogue](https://teenvogue.com/story/best-truth-or-dare-questions) และ [VivaTok](https://vivatok.com/truth-or-dare/) เขียนโจทย์ภาษาไทยใหม่ให้เล่นได้ในวงเดียวกัน\n\n"
+          p.write_text(a+"### `truthordare`"+c+"### "+d)
+          PY
+          node scripts/check-content.js truthordare --new 120
+          node scripts/ship.js > "$RUNNER_TEMP/ship"
+          tail -6 "$RUNNER_TEMP/ship"
+          git diff --check
+          npm install --prefix "$RUNNER_TEMP/browser" --no-audit --no-fund playwright@1.56.1
+          "$RUNNER_TEMP/browser/node_modules/.bin/playwright" install chromium --only-shell
+          NODE_PATH="$RUNNER_TEMP/browser/node_modules" node scripts/test-truth-or-dare.js
+          node scripts/check-content.js > "$RUNNER_TEMP/check"
+          git add data/truth-or-dare.js docs/CONTENT-GUIDE.md scripts/test-truth-or-dare.js data/game-counts.js sw.js
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'ตรวจชุดคำถามและคำท้าใหม่ครบสี่หมวด'
+          git push origin HEAD:refs/heads/codex/verify-truth-59fa5a4c
+          git rev-parse HEAD
