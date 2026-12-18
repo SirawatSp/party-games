@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>กดให้ตรงวิ | วงกำลังจะเหงา</title>
+<meta name="description" content="นับเวลาในใจ ผลัดกันกดหยุด ใครใกล้เป้าที่สุดชนะ เล่น 2 ถึง 8 คนบนมือถือเครื่องเดียว">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/stop-on-time.css">
+<link rel="manifest" href="manifest.json">
+</head>
+<body>
+<div class="marquee"><span></span></div>
+<main class="wrap">
+  <nav class="topnav" aria-label="เมนู">
+    <a class="brand-logo" href="index.html"><img class="brand-img" src="assets/logo.png" width="720" height="416" alt="วงกำลังจะเหงา"></a>
+    <a class="back-link" href="index.html">← กลับหน้าแรก</a>
+  </nav>
+  <section class="page-head">
+    <span class="kicker">⏱ เกมกะเวลา · 2 ถึง 8 คน</span>
+    <h1>กดให้ตรงวิ</h1>
+    <p>นับในใจแล้วกดหยุดให้ใกล้เป้าที่สุด ไม่ต้องกดไว แค่กดให้ตรง</p>
+  </section>
+  <section class="sot-table panel" aria-label="โต๊ะเล่น">
+    <p class="sot-eyebrow">เวลาเป้าหมาย</p>
+    <p class="sot-target"><strong id="sot-target">6</strong> วินาที</p>
+    <section id="sot-setup">
+      <p>ผลัดกันกดเริ่มและกดหยุดบนมือถือเครื่องเดียว จอไม่บอกเวลาระหว่างเล่น เปิดผลเมื่อเล่นครบทั้งวง</p>
+      <form id="sot-form" class="sot-form">
+        <label for="sot-players">จำนวนผู้เล่น</label>
+        <select id="sot-players">
+          <option value="2">2 คน</option><option value="3" selected>3 คน</option>
+          <option value="4">4 คน</option><option value="5">5 คน</option>
+          <option value="6">6 คน</option><option value="7">7 คน</option><option value="8">8 คน</option>
+        </select>
+        <button class="btn" type="submit">เริ่มรอบ</button>
+      </form>
+    </section>
+    <section id="sot-play" hidden>
+      <h2 id="sot-turn"></h2>
+      <p id="sot-hint" role="status"></p>
+      <button class="btn sot-action" type="button" id="sot-action">กดเริ่มจับเวลา</button>
+    </section>
+    <section id="sot-end" hidden>
+      <h2 id="sot-winner" tabindex="-1"></h2>
+      <ol id="sot-results" class="sot-results"></ol>
+      <div class="sot-replay">
+        <button class="btn" id="sot-replay" type="button">อีกรอบ เป้าใหม่</button>
+        <button class="btn secondary" id="sot-reset" type="button">เปลี่ยนจำนวนคน</button>
+      </div>
+    </section>
+  </section>
+</main>
+<script src="js/main.js" defer></script>
+<script src="js/stop-on-time.js" defer></script>
+</body>
+</html>
