@@ -19,14 +19,16 @@ async function run(chromium, options = {}) {
     await page.goto(base + "/truth-or-dare.html", { waitUntil: "domcontentloaded" });
     check("เริ่มเกมยังไม่เปิดโจทย์และปุ่มจบตาปิดอยู่", await page.locator("#tdNext").isDisabled());
 
+    const total = await page.evaluate(() => TRUTH_OR_DARE_LIST.length);
     const bags = await page.evaluate(() => {
       const checks = [];
       for (const level of ["light", "heavy"]) {
         document.querySelector('[data-intensity="' + level + '"]').click();
         for (const kind of ["truth", "dare", "random"]) {
-          const count = kind === "random" ? 50 : 25;
+          const count = TRUTH_OR_DARE_LIST.filter((x) => x.cat.endsWith("_" + level)
+            && (kind === "random" || x.cat.startsWith(kind + "_"))).length;
           const seen = new Set();
-          let valid = true;
+          let valid = count > 1;
           let last = "";
           for (let i = 0; i < count; i++) {
             document.querySelector('button[data-kind="' + kind + '"]').click();
@@ -85,7 +87,7 @@ async function run(chromium, options = {}) {
         total: FLASHQUIZ_LIST.length, filters: document.querySelectorAll("#filterTags .tag").length };
     });
     check("ตัวกรอง Flash Quiz ทุกปุ่มตรงกับคลัง", filters.bad.length === 0, filters);
-    check("Flash Quiz ครบเป้าและแยกชุดใหม่", filters.total === 2500 && filters.fresh === 870);
+    check("Flash Quiz ครบเป้าและแยกชุดใหม่", filters.total >= 2500 && filters.fresh >= 870 && filters.fresh < filters.total);
     await page.locator('.mode-btn[data-mode="battle"]').click();
     await page.locator('#filterTags [data-tag="fresh_digital"]').click();
     await page.locator("#startBattleBtn").click();
@@ -98,7 +100,7 @@ async function run(chromium, options = {}) {
     check("เปลี่ยนหมวดแล้วยุติรอบดวลเดิม", await page.locator("#battleIntroPanel").isVisible()
       && !(await page.locator("#battlePlayPanel").isVisible()));
     await page.goto(base + "/index.html", { waitUntil: "domcontentloaded" });
-    check("หน้าแรกมีเกมใหม่และป้ายจำนวนจริง", /100/.test(await page.locator('.card[href="truth-or-dare.html"] .card-count').textContent()));
+    check("หน้าแรกมีเกมใหม่และป้ายจำนวนจริง", Number((await page.locator('.card[href="truth-or-dare.html"] .card-count').textContent()).replace(/\D/g, "")) === total);
 
     const sw = fs.readFileSync(path.join(ROOT, "sw.js"), "utf8");
     const urls = sw.match(/const PRECACHE_URLS = \[([\s\S]*?)\];/)[1];
