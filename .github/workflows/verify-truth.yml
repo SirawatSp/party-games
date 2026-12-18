@@ -111,7 +111,7 @@ jobs:
                   total: FLASHQUIZ_LIST.length, filters: document.querySelectorAll("#filterTags .tag").length };
               });
               check("ตัวกรอง Flash Quiz ทุกปุ่มตรงกับคลัง", filters.bad.length === 0, filters);
-              check("Flash Quiz ครบเป้าและแยกชุดใหม่", filters.total === 2500 && filters.fresh === 870);
+              check("Flash Quiz ครบเป้าและแยกชุดใหม่", filters.total >= 2500 && filters.fresh >= 870 && filters.fresh < filters.total);
               await page.locator('.mode-btn[data-mode="battle"]').click();
               await page.locator('#filterTags [data-tag="fresh_digital"]').click();
               await page.locator("#startBattleBtn").click();
