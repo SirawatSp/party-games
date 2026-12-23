@@ -27,7 +27,7 @@ document.addEventListener("DOMContentLoaded", () => {
     movie: "หนัง/การ์ตูน", music: "เพลง", sport: "กีฬา", game: "เกม",
     food: "อาหาร", animal: "สัตว์", geo: "ภูมิศาสตร์", tech: "เทคโนโลยี", art: "ศิลปะ/วรรณกรรม"
   };
-  const TIME_BANK_SECONDS = 60;
+  const battleSeconds = document.getElementById("battleSeconds");
 
   // ---------- Flash Quiz (flip-card review mode) ----------
   const cardHolder = document.getElementById("cardHolder");
@@ -173,7 +173,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const side0ClockEls = [document.getElementById("clockA"), document.getElementById("dualClockBottom"), document.getElementById("dualHalfBottom")];
   const side1ClockEls = [document.getElementById("clockB"), document.getElementById("dualClockTop"), document.getElementById("dualHalfTop")];
 
-  let sides = [{ timeLeft: TIME_BANK_SECONDS, correct: 0 }, { timeLeft: TIME_BANK_SECONDS, correct: 0 }];
+  let sides = [];
   let drawBattleQuestion = createPicker(FLASHQUIZ_LIST, "pg_flashquiz_battle");
   let currentSideIdx = 0;
   let currentBattleQuestion = null;
@@ -296,7 +296,8 @@ document.addEventListener("DOMContentLoaded", () => {
   side1ClockEls.forEach((el) => el.addEventListener("click", () => switchSide(1)));
 
   startBattleBtn.addEventListener("click", () => {
-    sides = [{ timeLeft: TIME_BANK_SECONDS, correct: 0 }, { timeLeft: TIME_BANK_SECONDS, correct: 0 }];
+    const timeLeft = Number(battleSeconds.value);
+    sides = [{ timeLeft, correct: 0 }, { timeLeft, correct: 0 }];
     currentSideIdx = 0;
     drawBattleQuestion = createPicker(pool(), "pg_flashquiz_battle_" + activeTag);
     battleIntroPanel.style.display = "none";

@@ -39,7 +39,7 @@
   <div class="panel reveal-up" id="rulesBattle" style="display:none;">
     <h2>วิธีเล่น · Flash Quiz Battle</h2>
     <ol>
-      <li>กด "เริ่มดวล" — แต่ละฝั่งจะได้เวลาสะสมฝั่งละ 60 วินาที เหมือนนาฬิกาจับเวลาหมากรุก ไม่ต้องใส่ชื่อผู้เล่น</li>
+      <li>เลือกเวลาต่อฝั่งแล้วกด “เริ่มดวล” ทั้งสองฝั่งได้เวลาเท่ากัน นาฬิกาจะเดินเฉพาะตอนถึงตาของฝั่งนั้น</li>
       <li>นาฬิกาฝั่งไหนกำลังเดินอยู่คือตาของฝั่งนั้น อ่านคำถามแล้วช่วยกันตอบ เวลาจะเดินไปเรื่อย ๆ</li>
       <li>ตอบเสร็จแล้วแตะที่นาฬิกาฝั่งตัวเองเพื่อสลับตาไปอีกฝั่งพร้อมคำถามใหม่ — หรือกด "เฉลย 🔍" ดูคำตอบ แล้วกด "ถูก ✓" / "ผิด ✗" เพื่อนับคะแนนพร้อมสลับตาให้เลย</li>
       <li>ฝั่งไหนเวลาหมดก่อนแพ้ทันที ยิ่งตอบเร็วยิ่งเหลือเวลาไปกดดันอีกฝั่ง! ตอนจบจะสรุปให้ด้วยว่าแต่ละฝั่งตอบถูกไปกี่ข้อ</li>
@@ -99,7 +99,17 @@
     <div class="fq-stage reveal-up">
       <div id="battleIntroPanel">
         <h3 class="fq-h3">พร้อมดวลหรือยัง?</h3>
-        <p class="fq-hint">สองฝั่งได้เวลาสะสมฝั่งละ 60 วินาที แตะนาฬิกาฝั่งตัวเองเพื่อสลับตา</p>
+        <p class="fq-hint">แตะนาฬิกาฝั่งตัวเองเพื่อสลับตา</p>
+        <label for="battleSeconds">เวลาต่อฝั่ง</label>
+        <select id="battleSeconds" class="mode-btn" style="background:white;color:#160034;">
+          <option value="30">30 วินาที</option>
+          <option value="45">45 วินาที</option>
+          <option value="60" selected>1 นาที</option>
+          <option value="90">1 นาที 30 วินาที</option>
+          <option value="120">2 นาที</option>
+          <option value="180">3 นาที</option>
+          <option value="300">5 นาที</option>
+        </select>
         <div class="controls" style="justify-content:center; display:flex; margin-top:22px;">
           <button class="btn" id="startBattleBtn">เริ่มดวล →</button>
         </div>
